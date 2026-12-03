@@ -18,6 +18,6 @@ apply_option: "Apply for a position"
 # File uploads: a "Attach a file" box on the Contact page, and a résumé upload in job applications.
 # Leave false until the Formspree plan allows file uploads. While false, there is no attach box,
 # and applicants paste a link or email their résumé instead.
-file_uploads: false
+file_uploads: true
 file_label: "Attach a file"
 file_hint: "Optional. Drawings, specs, photos or a scope. PDF, Word, Excel or images, up to 10 MB." 
