@@ -1,0 +1,96 @@
+---
+layout: default
+nav: careers
+title: Careers
+description: Careers at DKM Consulting Group. Join a team that builds BMS and EPMS OT systems for data centers and mentors the next generation of leaders.
+---
+{% assign k = site.data.careers %}
+{% assign open_jobs = site.data.jobs | where: "open", true %}
+<section class="section section-top">
+  <div class="wrap">
+    <p class="eyebrow">Careers</p>
+    <h1 class="page-title measure-title">{{ k.title }}</h1>
+    <p class="lede">{{ k.intro }}</p>
+    <div class="actions careers-actions">
+      <a class="btn" href="#openings">See current openings</a>
+      <a class="text-link" href="contact.html#apply">Send a general application</a>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <div class="section-split">
+      <div>
+        <p class="eyebrow">{{ k.training_label }}</p>
+        <h2>{{ k.training_heading }}</h2>
+      </div>
+      <div>
+        {% for p in k.training_text %}<p class="body-text measure">{{ p }}</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="pillars">
+      {% for p in k.pillars %}<div><h3>{{ p.title }}</h3><p class="body-text">{{ p.text }}</p></div>
+      {% endfor %}
+    </div>
+    <p class="pull">{{ k.pull_quote }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-h">{{ k.perks_heading }}</h2>
+    <div class="perks">
+      {% for p in k.perks %}<div><h3>{{ p.title }}</h3><p class="body-text">{{ p.text }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="paths" aria-label="Career paths">
+      {% for path in k.paths %}<p class="path"><span class="path-name">{{ path.name }}</span>{% for s in path.steps %}{% unless forloop.first %}<span class="path-arrow" aria-hidden="true">→</span>{% endunless %}<span class="path-step">{{ s }}</span>{% endfor %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="openings">
+  <div class="wrap">
+    <h2>{{ k.openings_heading }}</h2>
+    {% if open_jobs.size == 0 %}
+    <p class="body-text">{{ k.no_openings }}</p>
+    {% else %}
+    {% assign teams = open_jobs | map: "team" | uniq %}
+    {% for team in teams %}
+    <h3 class="team-name">{{ team }}</h3>
+    <div class="jobs">
+      {% for j in open_jobs %}{% if j.team == team %}
+      <details class="job" id="job-{{ j.id }}">
+        <summary>
+          <span class="job-title">{{ j.title }}</span>
+          <span class="job-setting">{{ j.setting }}</span>
+        </summary>
+        <div class="job-body">
+          <p class="body-text">{{ j.summary }}</p>
+          <div class="job-cols">
+            <div>
+              <h4>What you will do</h4>
+              <ul>{% for r in j.responsibilities %}<li>{{ r }}</li>{% endfor %}</ul>
+            </div>
+            <div>
+              <h4>What you bring</h4>
+              <ul>{% for r in j.required %}<li>{{ r }}</li>{% endfor %}</ul>
+              {% if j.preferred.size > 0 %}<h4>Nice to have</h4>
+              <ul>{% for r in j.preferred %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          </div>
+          {% if j.scope %}<p class="muted job-scope">{{ j.scope }}</p>{% endif %}
+          <a class="btn" href="contact.html#apply-{{ j.id }}">Apply for this position</a>
+        </div>
+      </details>
+      {% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+    {% endif %}
+    <p class="body-text general-app">{{ k.general_text }} <a href="contact.html#apply">Apply here</a>.</p>
+    <p class="muted eeo">{{ k.eeo }}</p>
+  </div>
+</section>

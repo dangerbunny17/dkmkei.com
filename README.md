@@ -15,9 +15,11 @@ Order of setup: **1. GitHub, 2. Cloudflare Pages, 3. Formspree, 4. Pages CMS, 5.
 | Project table | `_data/projects.yml` | Projects |
 | About page | `_data/about.yml` | About page |
 | Our Experience page | `_data/experience.yml` | Our Experience page |
-| Contact page and the project type menu | `_data/contact.yml` | Contact page |
+| Contact page, the "How can we help?" menu, résumé uploads | `_data/contact.yml` | Contact page |
+| Job openings: turn each one on or off with `open` | `_data/jobs.yml` | Job openings |
+| Careers page text (training, perks, career paths) | `_data/careers.yml` | (edit the file) |
 
-Design files (only for bigger changes): `assets/css/site.css`, `_layouts/default.html`, and the page files `index.html`, `about.html`, `experience.html`, `contact.html`. The animated circuit is `_includes/circuit.svg`.
+Design files (only for bigger changes): `assets/css/site.css`, `_layouts/default.html`, and the page files `index.html`, `about.html`, `experience.html`, `careers.html`, `contact.html`. The animated circuit is `_includes/circuit.svg`.
 
 ## Step 1: GitHub (done)
 

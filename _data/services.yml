@@ -1,18 +1,30 @@
 - title: Design and specification review
+  text: Independent review of BMS and EPMS designs and submittals, so issues are
+    found on paper, not at energization.
   image: assets/img/card-design.jpg
   image_position: 70% 30%
 - title: Controls integration
+  text: BMS and EPMS integration over BACnet, Modbus and SNMP, with OT network
+    design and every point verified.
   image: assets/img/card-controls.jpg
   image_position: 50% 50%
 - title: Owner's representation
+  text: An experienced voice on the owner's side, keeping scope, schedule and
+    quality on track.
   image: assets/img/card-owners.jpg
   image_position: 40% 40%
 - title: Sequences of operation
+  text: Clear, testable sequences, written and reviewed with commissioning in
+    mind.
   image: assets/img/card-sequences.jpg
   image_position: 50% 50%
 - title: Commissioning support
+  text: L2 through L5 commissioning scripts, functional testing and on-site support
+    through turnover.
   image: assets/img/card-commissioning.jpg
   image_position: 55% 35%
 - title: Alarms and graphics
+  text: Alarm strategies and graphics that operators can act on, without the
+    noise.
   image: assets/img/card-alarms.jpg
   image_position: 50% 50%

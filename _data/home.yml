@@ -1,9 +1,24 @@
-hero_line1: Critical Facility Controls
-hero_line2: for data centers and more.
+hero_line1: BMS and EPMS OT systems
+hero_line2: for data centers.
 hero_text: DKM Consulting Group has over 40 years of world-class design,
   commissioning, and maintenance experience. We put people first in every aspect
   of our business.
+mission_heading: Our mission
+mission: We deliver BMS and EPMS OT systems that data centers can depend on, while
+  developing the next generation of leaders who will carry our industry forward.
 services_heading: What we do
+services_intro: "Three ways to work with us: project management support,
+  engineering review, or full project execution from design through turnover. Work
+  is delivered mostly remotely, with site visits as needed and on-site
+  commissioning support."
+pdf_heading: Want the full details?
+pdf_text: Ask for our complete services overview (PDF) and we will send it to you
+  directly.
+pdf_button: Request the services PDF
 clients_heading: What clients say
+share_heading: Worked with us?
+share_text: We would value hearing about your experience. You choose how you are
+  credited, or whether it is published at all.
+share_button: Share a testimonial
 contact_heading: Start a conversation
 contact_text: Tell us about your project.
