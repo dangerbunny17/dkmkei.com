@@ -287,6 +287,8 @@ h3 { font-size: 22px; line-height: 1.25; }
 .checks label { display: inline-flex; align-items: center; gap: 8px; }
 .checks input { width: 18px; height: 18px; }
 .form-note { margin: -8px 0 0; font-size: 15px; color: var(--muted); }
+.field-hint { font-weight: 400; font-size: 14px; color: var(--muted); }
+.field input[type="file"] { padding: 10px; background: var(--band); cursor: pointer; }
 
 /* Careers */
 .measure-title { max-width: 18em; }

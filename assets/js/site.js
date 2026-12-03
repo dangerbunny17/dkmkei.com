@@ -97,10 +97,32 @@ document.querySelectorAll('form[data-form]').forEach(function (form) {
   fromHash();
   sync();
 
+  // Leave out the attach box's file when that box is hidden (for example, on a job application).
+  function formData() {
+    var data = new FormData(form);
+    form.querySelectorAll('input[type="file"]').forEach(function (input) {
+      if (input.closest('[hidden]')) data.delete(input.name);
+    });
+    return data;
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     syncCerts();
     if (!form.reportValidity()) return;
+
+    // Files: check the size before sending, and drop the attach box's file when it is hidden.
+    var tooBig = false;
+    form.querySelectorAll('input[type="file"]').forEach(function (input) {
+      var holder = input.closest('[hidden], fieldset[disabled]');
+      if (holder) return;
+      var max = parseFloat(input.dataset.maxMb || '10') * 1024 * 1024;
+      if (input.files[0] && input.files[0].size > max) tooBig = true;
+    });
+    if (tooBig) {
+      show('That file is larger than 10 MB. Please attach a smaller file, or email it to us.', 'error');
+      return;
+    }
 
     var name = form.elements['name'].value.trim() || 'website visitor';
     var k = kind();
@@ -119,7 +141,7 @@ document.querySelectorAll('form[data-form]').forEach(function (form) {
     show('Sending…');
     fetch(form.action, {
       method: 'POST',
-      body: new FormData(form),
+      body: formData(),
       headers: { 'Accept': 'application/json' }
     }).then(function (response) {
       if (response.ok) {

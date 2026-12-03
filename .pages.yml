@@ -297,9 +297,15 @@ content:
       - name: apply_option
         label: Menu choice for job applications
         type: string
-      - name: resume_upload
-        label: Allow résumé uploads (only if the Formspree plan allows files)
+      - name: file_uploads
+        label: File uploads on (attach box and résumé upload; only if the Formspree plan allows files)
         type: boolean
+      - name: file_label
+        label: Attach box label
+        type: string
+      - name: file_hint
+        label: Attach box hint
+        type: string
 
   - name: jobs
     label: Job openings (Careers page)
