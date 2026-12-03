@@ -50,14 +50,38 @@ content:
       - name: hero_text
         label: Text under the headline
         type: text
+      - name: mission_heading
+        label: Mission heading
+        type: string
+      - name: mission
+        label: Mission statement (also shown on About)
+        type: text
       - name: services_heading
         label: Services heading
         type: string
       - name: services_intro
         label: Services intro (optional)
         type: text
+      - name: pdf_heading
+        label: Services PDF box heading
+        type: string
+      - name: pdf_text
+        label: Services PDF box text
+        type: text
+      - name: pdf_button
+        label: Services PDF button
+        type: string
       - name: clients_heading
         label: Client quotes heading
+        type: string
+      - name: share_heading
+        label: Share a testimonial box heading
+        type: string
+      - name: share_text
+        label: Share a testimonial box text
+        type: text
+      - name: share_button
+        label: Share a testimonial button
         type: string
       - name: contact_heading
         label: Contact section heading
@@ -103,8 +127,11 @@ content:
         label: Job title
         type: string
       - name: company
-        label: Company
+        label: Company (leave empty if the person asked not to be named)
         type: string
+      - name: show
+        label: Show on the site
+        type: boolean
       - name: show_on_home
         label: Show on home page (mark 3)
         type: boolean
@@ -154,6 +181,16 @@ content:
           - name: text
             label: Text
             type: text
+      - name: company_heading
+        label: Company section heading
+        type: string
+      - name: company
+        label: Company paragraphs
+        type: text
+        list: true
+      - name: leadership_heading
+        label: Leadership heading
+        type: string
       - name: name
         label: Name
         type: string
@@ -167,6 +204,17 @@ content:
         label: Bio paragraphs
         type: text
         list: true
+      - name: highlights
+        label: Background highlights (no employer names)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
       - name: cta_heading
         label: Closing heading
         type: string
@@ -234,6 +282,62 @@ content:
         label: Intro text
         type: text
       - name: project_types
-        label: Project types in the form menu (added to the email subject)
+        label: Services in the "How can we help?" menu (added to the email subject)
         type: string
         list: true
+      - name: pdf_option
+        label: Menu choice for the services PDF
+        type: string
+      - name: pdf_message
+        label: Message filled in for a PDF request
+        type: string
+      - name: testimonial_option
+        label: Menu choice for testimonials
+        type: string
+      - name: apply_option
+        label: Menu choice for job applications
+        type: string
+      - name: resume_upload
+        label: Allow résumé uploads (only if the Formspree plan allows files)
+        type: boolean
+
+  - name: jobs
+    label: Job openings (Careers page)
+    type: file
+    path: _data/jobs.yml
+    format: yaml
+    list: true
+    fields:
+      - name: id
+        label: Short ID for links (lowercase, dashes, no spaces)
+        type: string
+      - name: open
+        label: Open (on = shown on Careers and in the application form)
+        type: boolean
+      - name: title
+        label: Job title
+        type: string
+      - name: team
+        label: Team
+        type: string
+      - name: setting
+        label: Work setting and travel
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+      - name: responsibilities
+        label: What you will do
+        type: string
+        list: true
+      - name: required
+        label: What you bring (required)
+        type: string
+        list: true
+      - name: preferred
+        label: Nice to have
+        type: string
+        list: true
+      - name: scope
+        label: Scope note
+        type: text

@@ -1,0 +1,5 @@
+{% assign credit = "" | split: "" %}{% if include.t.name and include.t.name != "" %}{% assign credit = credit | push: include.t.name %}{% endif %}{% if include.t.title and include.t.title != "" %}{% assign credit = credit | push: include.t.title %}{% endif %}{% if include.t.company and include.t.company != "" %}{% assign credit = credit | push: include.t.company %}{% endif %}
+<figure class="quote">
+  <blockquote>“{{ include.t.quote }}”</blockquote>
+  {% if credit.size > 0 %}<figcaption>{{ credit | join: ", " }}</figcaption>{% endif %}
+</figure>

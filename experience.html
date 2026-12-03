@@ -39,13 +39,11 @@ description: Projects, client feedback and the systems DKM Consulting Group work
   <div class="wrap">
     <h2>{{ site.data.experience.clients_heading }}</h2>
     <div class="quotes">
-      {% for t in site.data.testimonials %}
-      <figure class="quote">
-        <blockquote>“{{ t.quote }}”</blockquote>
-        <figcaption>{{ t.name }}, {{ t.title }}, {{ t.company }}</figcaption>
-      </figure>
-      {% endfor %}
+      {% for t in site.data.testimonials %}{% if t.show != false %}
+      {% include quote.html t=t %}
+      {% endif %}{% endfor %}
     </div>
+    {% include share-testimonial.html %}
   </div>
 </section>
 
