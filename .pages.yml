@@ -245,6 +245,9 @@ content:
           - name: value
             label: Value
             type: string
+      - name: show_projects
+        label: Show the projects table
+        type: boolean
       - name: projects_heading
         label: Projects heading
         type: string
