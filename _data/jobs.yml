@@ -4,7 +4,7 @@
 # Platform names are fine here. Do not name past employers, clients or partners.
 
 - id: director-of-operations
-  open: true
+  open: false
   title: "Director of Operations"
   team: "Leadership"
   setting: "About 70% office, 30% on site. Regular overnight travel."
@@ -30,7 +30,7 @@
   scope: "Leadership and oversight role. Site presence is for project reviews, customer meetings and escalations; no hands-on field work."
 
 - id: project-manager
-  open: true
+  open: false
   title: "Project Manager"
   team: "Leadership"
   setting: "About 50% office, 50% on site. Regular overnight travel. Valid driver's license."
@@ -57,7 +57,7 @@
   scope: "Does not use tools or perform field work. Site presence is for coordination, inspection and meetings."
 
 - id: senior-engineer
-  open: true
+  open: false
   title: "Senior Engineer"
   team: "Engineering & Design"
   setting: "About 75% office, 25% on site. Periodic overnight travel."
@@ -103,7 +103,7 @@
   scope: "Office or home office. Site visits only to verify existing conditions."
 
 - id: programmer-integrator-3
-  open: true
+  open: false
   title: "Programmer / Integrator 3 (Lead)"
   team: "Integration"
   setting: "About 70% office or remote, 30% on site at commissioning milestones. Periodic overnight travel."
@@ -129,7 +129,7 @@
   scope: "Programming, configuration and testing of controls and front-end software, plus low-voltage communications at site. No line-voltage work, power wiring or switchgear operation."
 
 - id: programmer-integrator-2
-  open: true
+  open: false
   title: "Programmer / Integrator 2"
   team: "Integration"
   setting: "About 60% office or remote, 40% on site. Overnight travel expected."
@@ -151,7 +151,7 @@
   scope: "Programming, configuration and testing of controls and front-end software, plus low-voltage communications at site. No line-voltage work, power wiring or switchgear operation."
 
 - id: programmer-integrator-1
-  open: true
+  open: false
   title: "Programmer / Integrator 1 (Entry)"
   team: "Integration"
   setting: "About 50% office, 50% on site. Overnight travel expected."
@@ -172,7 +172,7 @@
   scope: "Programming, configuration and testing of controls and front-end software, plus low-voltage communications at site. No line-voltage work, power wiring or switchgear operation."
 
 - id: site-foreman
-  open: true
+  open: false
   title: "Site Foreman"
   team: "Field"
   setting: "About 90% on site for the life of the project. Extended travel or temporary relocation expected."
@@ -194,7 +194,7 @@
   scope: "Low-voltage controls and communications only. No energized line-voltage work, power wiring or switchgear operation."
 
 - id: technician-3
-  open: true
+  open: false
   title: "Technician 3 (Senior / Lead)"
   team: "Field"
   setting: "About 65% on site. Overnight travel expected."
@@ -258,7 +258,7 @@
   scope: "No energized line-voltage work, power wiring or switchgear operation."
 
 - id: account-executive
-  open: true
+  open: false
   title: "Account Executive"
   team: "Business Development"
   setting: "Home office and customer travel."
