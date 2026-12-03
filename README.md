@@ -15,7 +15,7 @@ Order of setup: **1. GitHub, 2. Cloudflare Pages, 3. Formspree, 4. Pages CMS, 5.
 | Project table | `_data/projects.yml` | Projects |
 | About page | `_data/about.yml` | About page |
 | Our Experience page | `_data/experience.yml` | Our Experience page |
-| Contact page, the "How can we help?" menu, résumé uploads | `_data/contact.yml` | Contact page |
+| Contact page, the "How can we help?" menu, file uploads (attach box and résumé) | `_data/contact.yml` | Contact page |
 | Job openings: turn each one on or off with `open` | `_data/jobs.yml` | Job openings |
 | Careers page text (training, perks, career paths) | `_data/careers.yml` | (edit the file) |
 
