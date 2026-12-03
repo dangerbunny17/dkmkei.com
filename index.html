@@ -56,12 +56,15 @@ description: DKM Consulting Group provides building management system (BMS) desi
 
 <section class="section band">
   <div class="wrap">
+    {% assign shown = site.data.testimonials | where_exp: "t", "t.show != false" | where: "show_on_home", true %}
+    {% if shown.size > 0 %}
     <h2>{{ site.data.home.clients_heading }}</h2>
     <div class="quotes">
-      {% for t in site.data.testimonials %}{% if t.show != false and t.show_on_home %}
+      {% for t in shown %}
       {% include quote.html t=t %}
-      {% endif %}{% endfor %}
+      {% endfor %}
     </div>
+    {% endif %}
     {% include share-testimonial.html %}
     <a class="btn" href="experience.html">See our experience</a>
   </div>
