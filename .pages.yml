@@ -89,6 +89,9 @@ content:
       - name: contact_text
         label: Contact section text
         type: text
+      - name: contact_button
+        label: Contact section button
+        type: string
 
   - name: services
     label: Services (home page cards)
