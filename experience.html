@@ -2,7 +2,7 @@
 layout: default
 nav: experience
 title: Our Experience
-description: Projects, client feedback and the systems DKM Consulting Group works with, including David Main's 20+ years in building controls.
+description: Projects, client feedback and the systems DKM Consulting Group works with, including David Main's 40+ years in HVAC and building controls.
 ---
 <section class="section section-top">
   <div class="wrap intro-split">
@@ -18,6 +18,7 @@ description: Projects, client feedback and the systems DKM Consulting Group work
   </div>
 </section>
 
+{% if site.data.experience.show_projects %}
 <section class="section section-tight">
   <div class="wrap">
     <h2>{{ site.data.experience.projects_heading }}</h2>
@@ -34,18 +35,20 @@ description: Projects, client feedback and the systems DKM Consulting Group work
     </div>
   </div>
 </section>
+{% endif %}
 
 <section class="section band">
   <div class="wrap">
+    {% assign shown = site.data.testimonials | where_exp: "t", "t.show != false" %}
+    {% if shown.size > 0 %}
     <h2>{{ site.data.experience.clients_heading }}</h2>
     <div class="quotes">
-      {% for t in site.data.testimonials %}
-      <figure class="quote">
-        <blockquote>“{{ t.quote }}”</blockquote>
-        <figcaption>{{ t.name }}, {{ t.title }}, {{ t.company }}</figcaption>
-      </figure>
+      {% for t in shown %}
+      {% include quote.html t=t %}
       {% endfor %}
     </div>
+    {% endif %}
+    {% include share-testimonial.html %}
   </div>
 </section>
 

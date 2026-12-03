@@ -1,0 +1,278 @@
+# Job openings on the Careers page.
+# open: true shows a position on the Careers page and in the application form. open: false hides it.
+# Pay, internal classifications and reporting lines are left out on purpose.
+# Platform names are fine here. Do not name past employers, clients or partners.
+
+- id: director-of-operations
+  open: false
+  title: "Director of Operations"
+  team: "Leadership"
+  setting: "About 70% office, 30% on site. Regular overnight travel."
+  summary: "Runs DKMCG's delivery organization: every project, every Project Manager and the field workforce. Turns awarded work into delivered, profitable projects and builds the processes, people and standards that let us take on larger and more numerous jobs."
+  responsibilities:
+    - "Lead the Project Managers and, through them, all field crews; set delivery standards across projects."
+    - "Own resource planning across the portfolio: staffing levels, hiring timing and crew assignments by phase."
+    - "Review budgets, forecasts, billing and margin on every job monthly."
+    - "Recruit, train and develop technicians, foremen and project managers; own the career path."
+    - "Own the safety program, the low-voltage work boundary and quality standards."
+    - "Review estimates and proposals for delivery risk, labor hours and schedule."
+    - "Serve as senior operational contact for key customers, general contractors and commissioning agents."
+    - "Manage strategic supplier and partner relationships."
+    - "Build the operating processes the firm needs to scale: procurement, document control, reporting."
+  required:
+    - "10+ years in data center, mission-critical, controls/EPMS or commissioning delivery, including 5+ years leading project managers or multiple concurrent projects."
+    - "Proven ownership of project P&L, staffing and customer relationships at the senior-manager level."
+    - "OSHA 30."
+  preferred:
+    - "Experience building or scaling a delivery team."
+    - "PMP, CCM or engineering degree."
+    - "Existing relationships with data center owners, GCs and commissioning agents."
+  scope: "Leadership and oversight role. Site presence is for project reviews, customer meetings and escalations; no hands-on field work."
+
+- id: project-manager
+  open: false
+  title: "Project Manager"
+  team: "Leadership"
+  setting: "About 50% office, 50% on site. Regular overnight travel. Valid driver's license."
+  summary: "Owns delivery of DKMCG projects from purchase order to closeout: schedule, budget, coordination and the commercial record. Our day-to-day face to the customer, the general contractor and the commissioning agent."
+  responsibilities:
+    - "Plan each project by phase; build and maintain the schedule against the owner's master schedule and the Level 3–5 commissioning windows."
+    - "Track labor, material and cost against budget; forecast cost to complete monthly."
+    - "Prepare monthly progress invoices with the required backup."
+    - "Run customer, GC and commissioning coordination meetings; own submittals, RFIs, open items and change orders."
+    - "Coordinate with suppliers and partner firms on scope, purchase orders and performance."
+    - "Release long-lead material on time and track it from order to acceptance at site."
+    - "Assign crews with the Site Foreman; review daily reports, test records and punch lists."
+    - "Walk sites during L3–L5 and enforce the safety program and low-voltage boundary."
+    - "Close out projects: as-builts, O&M and commissioning documentation, final invoicing."
+  required:
+    - "5+ years of project management on mission-critical, data center, controls/BMS/EPMS or commissioning projects."
+    - "Working knowledge of data center electrical and mechanical systems (UPS, generators, switchgear, chillers, CRAH/CDU)."
+    - "Experience with schedules, budgets, change orders and progress billing."
+    - "OSHA 30."
+  preferred:
+    - "PMP or CCM."
+    - "Experience with Tridium Niagara or EPMS integration projects."
+    - "Engineering or construction management degree."
+  scope: "Does not use tools or perform field work. Site presence is for coordination, inspection and meetings."
+
+- id: senior-engineer
+  open: false
+  title: "Senior Engineer"
+  team: "Engineering & Design"
+  setting: "About 75% office, 25% on site. Periodic overnight travel."
+  summary: "Leads our controls and EPMS engineering: integration architecture, point schedules, sequences, device and panel specifications, and the technical content of submittals. The technical authority behind what the field installs, programs and verifies."
+  responsibilities:
+    - "Develop integration architecture: networks, gateways, controllers, protocols and IP addressing."
+    - "Review owner SOWs, point standards, drawings and submittals; build point schedules and the RFI register."
+    - "Specify devices (meters, sensors, controllers, panels) and prepare submittals."
+    - "Write and review sequences of operation; size valves and instruments where we own the engineering."
+    - "Direct drafting of control drawings, riser diagrams and panel layouts."
+    - "Support estimating and proposals with quantities, device classes and technical scope."
+    - "Resolve driver, protocol and integration problems escalated from the field."
+    - "Support L4/L5 (IST) testing and witness energized testing performed by others."
+  required:
+    - "BS in Electrical, Mechanical or Controls Engineering, or equivalent experience."
+    - "7+ years in BMS/EPMS controls engineering or data center commissioning."
+    - "BACnet IP/MSTP, Modbus TCP/RTU, SNMP; power metering and power quality (IEEE 519)."
+    - "OSHA 10; NFPA 70E awareness."
+  preferred:
+    - "PE license."
+    - "Tridium Niagara 4 certification."
+    - "Data center L3–L5 commissioning experience."
+  scope: "Engineering, design and field support. No hands-on power-side work, installation or termination."
+
+- id: cad-operator
+  open: true
+  title: "CAD Operator"
+  team: "Engineering & Design"
+  setting: "Office or home office. Rare site visits."
+  summary: "Produces the drawings behind our submittals and integration work, working from engineering designs and field markups."
+  responsibilities:
+    - "Draft one-lines, riser diagrams, network architecture and control panel/wiring drawings in AutoCAD."
+    - "Build and maintain BMS/EPMS graphic backgrounds and floor plans."
+    - "Incorporate redlines and produce as-builts from field markups."
+    - "Maintain the drawing register, title blocks and CAD standards."
+  required:
+    - "2+ years of AutoCAD production drafting."
+    - "Electrical or controls drawing experience."
+    - "Ability to read one-lines and panel schedules."
+  preferred:
+    - "AutoCAD Electrical or Revit."
+    - "Associate degree in drafting/design."
+  scope: "Office or home office. Site visits only to verify existing conditions."
+
+- id: programmer-integrator-3
+  open: false
+  title: "Programmer / Integrator 3 (Lead)"
+  team: "Integration"
+  setting: "About 70% office or remote, 30% on site at commissioning milestones. Periodic overnight travel."
+  summary: "Our lead integrator. Owns the Tridium Niagara front-end design on each project and the programming standards, templates and quality of everything the integration team delivers."
+  responsibilities:
+    - "Design the Niagara station and Supervisor architecture per project: stations, JACE allocation, drivers, licensing and network layout."
+    - "Set and maintain programming standards: naming and tagging, graphic templates, alarm classes, histories."
+    - "Build and maintain the reusable template library."
+    - "Handle the hardest integrations: UPS, generators, paralleling gear, MV relays, PQMs, SNMP and custom drivers."
+    - "Harden the controls network to customer IT and cybersecurity standards."
+    - "Review and approve the work of Programmer/Integrators 1 and 2; mentor and train them."
+    - "Support L4/L5 (IST) testing as the technical contact for front-end questions."
+    - "Support estimating with programming hours and licensing quantities."
+  required:
+    - "7+ years of Tridium Niagara (AX/N4) programming and integration, including multi-site or Supervisor-level projects."
+    - "Niagara 4 certification (TCP)."
+    - "Deep knowledge of BACnet, Modbus, SNMP and IP networking; data center or mission-critical experience."
+    - "OSHA 10; NFPA 70E awareness."
+  preferred:
+    - "EPMS / power monitoring integration experience."
+    - "Controls-network cybersecurity experience."
+    - "Field controller programming (e.g. Distech, Honeywell)."
+  scope: "Programming, configuration and testing of controls and front-end software, plus low-voltage communications at site. No line-voltage work, power wiring or switchgear operation."
+
+- id: programmer-integrator-2
+  open: false
+  title: "Programmer / Integrator 2"
+  team: "Integration"
+  setting: "About 60% office or remote, 40% on site. Overnight travel expected."
+  summary: "Programs and integrates equipment into the Niagara front end independently, from station build to commissioning support."
+  responsibilities:
+    - "Build project stations to our standards; configure BACnet, Modbus and SNMP drivers and device discovery."
+    - "Map points to the owner's point standard; configure alarms, routing, histories and trends."
+    - "Build custom graphics and navigation from the template library."
+    - "Program controller logic and sequences of operation."
+    - "Perform bench and remote testing before site; support L3 and L4 testing on site."
+    - "Direct Programmer/Integrator 1s on assigned tasks."
+  required:
+    - "3–5 years of Tridium Niagara programming."
+    - "Niagara 4 certification (TCP)."
+    - "Working knowledge of BACnet, Modbus and IP networking."
+  preferred:
+    - "Data center, EPMS or power monitoring integration."
+    - "Field controller programming."
+  scope: "Programming, configuration and testing of controls and front-end software, plus low-voltage communications at site. No line-voltage work, power wiring or switchgear operation."
+
+- id: programmer-integrator-1
+  open: false
+  title: "Programmer / Integrator 1 (Entry)"
+  team: "Integration"
+  setting: "About 50% office, 50% on site. Overnight travel expected."
+  summary: "Entry level on our integration team. Builds stations, points, graphics and alarms from our templates under the direction of a senior integrator."
+  responsibilities:
+    - "Import and build point databases from the point schedule; apply naming and tagging standards."
+    - "Configure alarms and histories from templates; build graphics from the template library."
+    - "Bench-test stations and graphics and document results."
+    - "Support device discovery and point-to-point checkout on site with technicians."
+    - "Maintain as-built point lists and project backups."
+  required:
+    - "Technical degree (electrical, controls, computer) or 0–2 years BMS/controls experience."
+    - "Basic IP networking; comfortable with databases and spreadsheets."
+    - "OSHA 10."
+  preferred:
+    - "Niagara 4 certification (TCP), or willingness to complete it in the first 6 months."
+    - "Any BACnet/Modbus exposure."
+  scope: "Programming, configuration and testing of controls and front-end software, plus low-voltage communications at site. No line-voltage work, power wiring or switchgear operation."
+
+- id: site-foreman
+  open: false
+  title: "Site Foreman"
+  team: "Field"
+  setting: "About 90% on site for the life of the project. Extended travel or temporary relocation expected."
+  summary: "Runs our crew on site day to day. A working foreman who leads the crew and performs senior technician work when the schedule needs it."
+  responsibilities:
+    - "Daily crew assignments, work permits, lockout/tagout coordination and toolbox talks."
+    - "Coordinate access, sequencing and outages with the GC, electrical contractor and commissioning agent."
+    - "Track daily hours, progress against the phase plan and material on site."
+    - "Keep daily reports, test records and punch lists; escalate RFIs and changes."
+    - "Enforce site safety and the low-voltage boundary for the crew."
+    - "Perform integration and verification tasks as needed."
+  required:
+    - "7+ years of controls/BMS/EPMS field work, including 2+ years leading crews."
+    - "Data center experience."
+    - "OSHA 30; NFPA 70E qualified."
+  preferred:
+    - "Tridium Niagara 4 certification."
+    - "Experience on L3–L5 commissioning programs."
+  scope: "Low-voltage controls and communications only. No energized line-voltage work, power wiring or switchgear operation."
+
+- id: technician-3
+  open: false
+  title: "Technician 3 (Senior / Lead)"
+  team: "Field"
+  setting: "About 65% on site. Overnight travel expected."
+  summary: "Leads integration of the most complex equipment and is the technical lead on site when no PM or foreman is present. Mentors Technician 1s and 2s."
+  responsibilities:
+    - "Integrate chillers, UPS, generators, paralleling gear, MV relays and BMS field panels."
+    - "Configure drivers and protocols; troubleshoot networks and device communications."
+    - "Lead Level 3 verification and support Level 4 and Level 5 (IST) testing."
+    - "Witness energized testing performed by the electrical contractor or testing firm."
+    - "Review sequences; program and commission controller logic."
+    - "Mentor and direct Technician 1s and 2s."
+  required:
+    - "7+ years of data center controls, BMS or EPMS field experience."
+    - "Tridium Niagara 4 integration; BACnet, Modbus and SNMP."
+    - "OSHA 30; NFPA 70E qualified."
+  preferred:
+    - "Niagara 4 certification; equipment vendor certifications (UPS, generator controls, power meters)."
+    - "Experience with power quality meters and harmonic data."
+  scope: "Low-voltage controls and communications only. Observes but does not perform power-side work."
+
+- id: technician-2
+  open: true
+  title: "Technician 2"
+  team: "Field"
+  setting: "About 75% on site. Overnight travel expected."
+  summary: "Works independently on medium-complexity equipment and directs Technician 1s on a task."
+  responsibilities:
+    - "Set up and integrate PDUs, CRAHs, CDUs, ATSs, meters and network switches."
+    - "Point mapping, alarm and trend configuration, controller programming changes."
+    - "Build and apply graphic templates; troubleshoot networks."
+    - "Perform Level 3 verification and support Level 4 testing."
+    - "Direct Technician 1s and keep test records current."
+  required:
+    - "3–5 years of BMS/EPMS or controls field experience."
+    - "Working knowledge of BACnet and Modbus; basic IP networking."
+    - "OSHA 10 (OSHA 30 preferred); NFPA 70E qualified."
+  preferred:
+    - "Niagara 4 training or certification."
+    - "Data center experience."
+  scope: "Low-voltage controls and communications only. No energized line-voltage work, power wiring or switchgear operation."
+
+- id: technician-1
+  open: true
+  title: "Technician 1 (Entry)"
+  team: "Field"
+  setting: "About 80% on site. Overnight travel expected."
+  summary: "Performs point-level controls and monitoring work under a senior technician. The entry point to our field career path."
+  responsibilities:
+    - "Point mapping and point-to-point checkout."
+    - "Alarm and trend setup to the point schedule."
+    - "Level 3 functional verification against test scripts; record results."
+    - "Low-voltage communication terminations (BACnet MS/TP, Modbus RTU, Ethernet) on devices installed by others."
+    - "Labeling, documentation and punch-list follow-up."
+  required:
+    - "Technical school, associate degree, or 0–2 years of controls/electrical experience."
+    - "Basic IP networking and computer skills."
+    - "OSHA 10; NFPA 70E awareness training."
+  preferred:
+    - "Low-voltage or electronics coursework."
+    - "Any BMS or data center exposure."
+  scope: "No energized line-voltage work, power wiring or switchgear operation."
+
+- id: account-executive
+  open: false
+  title: "Account Executive"
+  team: "Business Development"
+  setting: "Home office and customer travel."
+  summary: "Builds our pipeline of data center and mission-critical BMS and EPMS OT systems and commissioning work."
+  responsibilities:
+    - "Prospect and develop relationships with owners, operators, GCs and integrators."
+    - "Qualify opportunities and coordinate proposals with leadership and project management."
+    - "Maintain the pipeline and forecast; report monthly."
+    - "Represent DKMCG at customer meetings and industry events."
+  required:
+    - "5+ years selling technical services into data center or mission-critical markets."
+    - "Existing relationships with owners, GCs or integrators."
+    - "Valid driver's license; frequent travel."
+  preferred:
+    - "Background in controls, electrical or commissioning."
+    - "Bachelor's degree."
+  scope: "Sales role. No site work beyond escorted tours."

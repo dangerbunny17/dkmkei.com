@@ -20,6 +20,13 @@ description: DKM Consulting Group provides building management system (BMS) desi
   </div>
 </section>
 
+<section class="section mission-band">
+  <div class="wrap mission-row">
+    <p class="mission-label">{{ site.data.home.mission_heading }}</p>
+    <p class="mission">{{ site.data.home.mission }}</p>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -37,20 +44,28 @@ description: DKM Consulting Group provides building management system (BMS) desi
       </article>
       {% endfor %}
     </div>
+    <div class="offer-box">
+      <div>
+        <p class="offer-title">{{ site.data.home.pdf_heading }}</p>
+        <p class="body-text">{{ site.data.home.pdf_text }}</p>
+      </div>
+      <a class="btn btn-outline" href="contact.html#request-pdf">{{ site.data.home.pdf_button }}</a>
+    </div>
   </div>
 </section>
 
 <section class="section band">
   <div class="wrap">
+    {% assign shown = site.data.testimonials | where_exp: "t", "t.show != false" | where: "show_on_home", true %}
+    {% if shown.size > 0 %}
     <h2>{{ site.data.home.clients_heading }}</h2>
     <div class="quotes">
-      {% for t in site.data.testimonials %}{% if t.show_on_home %}
-      <figure class="quote">
-        <blockquote>“{{ t.quote }}”</blockquote>
-        <figcaption>{{ t.name }}, {{ t.title }}, {{ t.company }}</figcaption>
-      </figure>
-      {% endif %}{% endfor %}
+      {% for t in shown %}
+      {% include quote.html t=t %}
+      {% endfor %}
     </div>
+    {% endif %}
+    {% include share-testimonial.html %}
     <a class="btn" href="experience.html">See our experience</a>
   </div>
 </section>
@@ -58,12 +73,12 @@ description: DKM Consulting Group provides building management system (BMS) desi
 <section class="section" id="contact">
   <div class="wrap">
     <div class="rule"></div>
-    <div class="split">
+    <div class="closing">
       <div>
         <h2>{{ site.data.home.contact_heading }}</h2>
         <p class="body-text">{{ site.data.home.contact_text }}</p>
       </div>
-      {% include form-quick.html %}
+      <div><a class="btn btn-wide" href="contact.html">{{ site.data.home.contact_button }}</a></div>
     </div>
   </div>
 </section>

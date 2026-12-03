@@ -1,6 +1,6 @@
 title: "Contact"
-intro: "Tell us about your project. If you prefer email, write to us directly."
-# These appear in the "Project type" menu on both forms.
+intro: "Tell us about your project, ask for our services overview, share a testimonial or apply for a position. If you prefer email, write to us directly."
+# These appear in the "How can we help?" menu on both forms.
 # The choice is added to the email subject, for example "[Commissioning support] Website inquiry from Jane Doe".
 project_types:
   - "Design and specification review"
@@ -10,3 +10,14 @@ project_types:
   - "Commissioning support"
   - "Alarms and graphics"
   - "Other"
+# Extra choices. The services PDF request appears on both forms. Testimonials and job applications appear on the Contact page only.
+pdf_option: "Request our full services overview (PDF)"
+pdf_message: "Please send me your full services overview (PDF)."
+testimonial_option: "Share a testimonial"
+apply_option: "Apply for a position"
+# File uploads: a "Attach a file" box on the Contact page, and a résumé upload in job applications.
+# Leave false until the Formspree plan allows file uploads. While false, there is no attach box,
+# and applicants paste a link or email their résumé instead.
+file_uploads: false
+file_label: "Attach a file"
+file_hint: "Optional. Drawings, specs, photos or a scope. PDF, Word, Excel or images, up to 10 MB." 

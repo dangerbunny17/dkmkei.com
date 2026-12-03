@@ -191,7 +191,7 @@ h3 { font-size: 22px; line-height: 1.25; }
 .band .value-title { margin-bottom: 0; }
 .band .page-title { font-size: 64px; line-height: 1.1; margin-bottom: 56px; }
 .bio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 72px; align-items: start; }
-.bio-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; display: block; }
+.bio-photo { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; border-radius: 4px; display: block; }
 .bio h2 { margin-bottom: 6px; }
 .bio-role { margin: 0 0 28px; }
 .bio .body-text { margin: 0 0 20px; }
@@ -255,6 +255,89 @@ h3 { font-size: 22px; line-height: 1.25; }
 @media (max-width: 760px) {
   .keep-line { white-space: normal; }
   .hero-br { display: none; }
+}
+
+/* Mission statement */
+.mission-band { padding-top: 72px; padding-bottom: 72px; border-bottom: 1px solid var(--rule); }
+.mission-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 72px; align-items: baseline; }
+.mission-label, .eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--btn); }
+.mission { margin: 0; font-family: var(--serif); font-size: 30px; line-height: 1.35; color: var(--ink); max-width: 30em; }
+.mission-on-light { font-size: 26px; margin-bottom: 28px; padding-left: 24px; border-left: 4px solid var(--accent); }
+
+/* Offer boxes: services PDF, share a testimonial */
+.offer-box { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; border: 1px solid var(--rule); border-left: 4px solid var(--accent); background: var(--bg); padding: 28px 32px; margin-top: 40px; }
+.band .offer-box { margin: 0 0 40px; }
+.offer-box p { margin: 0; max-width: 40em; }
+.offer-box .offer-title { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 4px; }
+.btn-outline { background: transparent; color: var(--btn); box-shadow: inset 0 0 0 2px var(--btn); }
+.btn-outline:hover { background: var(--btn); color: #FFFFFF; }
+
+/* Leadership highlights */
+.highlights { margin: 8px 0 0; display: grid; gap: 16px; }
+.highlights div { border-left: 2px solid var(--accent); padding-left: 18px; }
+.highlights dt { font-weight: 600; color: var(--ink); }
+.highlights dd { margin: 2px 0 0; color: var(--body); }
+
+/* Extra form questions */
+.subform { border: 1px solid var(--rule); border-radius: 4px; padding: 20px; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-width: 0; }
+.subform[hidden], .field[hidden] { display: none; }
+.subform legend { font-weight: 600; padding: 0 6px; }
+.checks { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; }
+.checks legend { font-weight: 500; padding: 0; margin-bottom: 8px; }
+.checks label { display: inline-flex; align-items: center; gap: 8px; }
+.checks input { width: 18px; height: 18px; }
+.form-note { margin: -8px 0 0; font-size: 15px; color: var(--muted); }
+.field-hint { font-weight: 400; font-size: 14px; color: var(--muted); }
+.field input[type="file"] { padding: 10px; background: var(--band); cursor: pointer; }
+
+/* Careers */
+.measure-title { max-width: 18em; }
+.careers-actions { margin-top: 36px; }
+.band .section-split h2 { margin-bottom: 0; }
+.section-split .body-text { margin: 0 0 18px; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.pillars > div, .perks > div { border-top: 2px solid var(--accent); padding-top: 18px; }
+.pillars h3, .perks h3 { font-size: 20px; margin-bottom: 8px; }
+.pillars p, .perks p { margin: 0; font-size: 16px; }
+.pull { margin: 56px 0 0; font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--ink); text-align: center; }
+.section-h { margin-bottom: 40px; }
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
+.paths { margin-top: 56px; display: grid; gap: 12px; }
+.path { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.path-name { font-weight: 600; min-width: 7em; }
+.path-step { border: 1px solid var(--field); border-radius: 999px; padding: 4px 14px; font-size: 15px; }
+.path-arrow { color: var(--accent); }
+.team-name { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 40px 0 12px; }
+.band h2 + .team-name { margin-top: 0; }
+.jobs { display: grid; gap: 12px; }
+.job { background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; }
+.job summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 24px; position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.job summary::-webkit-details-marker { display: none; }
+.job summary::after { content: "+"; position: absolute; right: 24px; top: 16px; font-size: 26px; color: var(--btn); }
+.job[open] summary::after { content: "−"; }
+.job-title { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.job-setting { font-size: 15px; color: var(--muted); }
+.job-body { padding: 0 24px 28px; }
+.job-body > .body-text { margin-top: 0; max-width: 46em; }
+.job-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; }
+.job h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 600; }
+.job ul { margin: 0; padding-left: 20px; color: var(--body); font-size: 16px; }
+.job li { margin-bottom: 6px; }
+.job-scope { font-size: 15px; margin: 20px 0 24px; }
+.general-app { margin: 40px 0 0; }
+.eeo { font-size: 14px; margin: 24px 0 0; max-width: 60em; }
+
+@media (max-width: 1100px) {
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .mission-row, .pillars, .perks, .job-cols, .subform { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mission { font-size: 24px; }
+  .mission-band { padding-top: 48px; padding-bottom: 48px; }
+  .offer-box { padding: 24px 20px; }
+  .job summary { padding: 18px 48px 18px 18px; }
+  .job-body { padding: 0 18px 24px; }
+  .pull { font-size: 22px; }
 }
 
 /* Holding page (while under construction) */

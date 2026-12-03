@@ -4,18 +4,35 @@ principles:
     text: We know the protocols, the equipment and the codes. We explain them in
       plain terms to everyone on the project.
   - title: Experience.
-    text: Two decades of field work. We have seen what fails at startup, and we
+    text: Four decades of field work. We have seen what fails at startup, and we
       design to prevent it.
   - title: Integrity.
     text: We report what we find, also when the news is bad. Our advice does not
       depend on which vendor wins.
+company_heading: Who we are
+company:
+  - DKM Consulting Group helps data center builders and operators get BMS and EPMS
+    OT systems right the first time. We bring the perspective of the people who
+    write owner standards, together with the field experience it takes to get
+    systems commissioned on schedule.
+  - We collaborate with trusted industry partners when a project calls for it, so
+    we can support anything from a single design review to full project
+    execution.
+leadership_heading: Leadership
 name: David Main
-role: Founder and principal consultant
-photo: assets/img/david.jpg
+role: Founder
+photo: assets/img/david-headshot.jpg
 bio:
-  - "[Two or three short paragraphs. Where he started in controls, the kinds of
-    buildings he has worked on, and how he came to data center work.]"
-  - "[What he does on a project today, and what clients can expect when they
-    call him.]"
+  - "DKMCG was founded by David Main, who has worked in the HVAC and building
+    controls industry since 1984. His background includes:"
+highlights:
+  - title: Data center operator
+    text: Senior manager over operations systems.
+  - title: Controls contractor
+    text: Senior project manager on mission-critical data centers across the U.S.
+  - title: Business owner
+    text: Ran his own controls contracting firm, with C-10 and C-20 licenses.
+  - title: Teaching
+    text: Certified factory instructor for a major controls manufacturer.
 cta_heading: Have a project in design or construction?
 cta_text: Bring us aboard to solve and prevent problems.
