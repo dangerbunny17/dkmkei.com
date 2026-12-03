@@ -237,7 +237,7 @@
   scope: "Low-voltage controls and communications only. No energized line-voltage work, power wiring or switchgear operation."
 
 - id: technician-1
-  open: true
+  open: false
   title: "Technician 1 (Entry)"
   team: "Field"
   setting: "About 80% on site. Overnight travel expected."
