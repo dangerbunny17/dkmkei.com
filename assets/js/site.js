@@ -42,25 +42,21 @@ document.querySelectorAll('form[data-form]').forEach(function (form) {
   }
   topic.addEventListener('change', sync);
 
-  // "None yet" and real certifications cannot both be checked. At least one box is required.
+  // Certifications: gather the checked boxes into one field. "Other" opens a box to type them in.
   function syncCerts() {
     if (!certs) return;
-    var boxes = certs.querySelectorAll('input[type="checkbox"]');
     var picked = [];
-    boxes.forEach(function (b) { if (b.checked) picked.push(b.value); });
+    certs.querySelectorAll('input[type="checkbox"]').forEach(function (b) { if (b.checked && !b.hasAttribute('data-other')) picked.push(b.value); });
+    var other = certs.querySelector('[data-other]');
+    var otherBox = certs.querySelector('.certs-other');
+    otherBox.hidden = !other.checked;
+    var otherText = otherBox.querySelector('input').value.trim();
+    if (other.checked) picked.push(otherText ? 'Other: ' + otherText : 'Other');
     certs.querySelector('input[name="certifications"]').value = picked.join(', ');
-    boxes[0].setCustomValidity(picked.length || certs.closest('fieldset.subform').disabled ? '' : 'Check at least one box, or "None yet".');
   }
   if (certs) {
-    certs.addEventListener('change', function (e) {
-      var none = certs.querySelector('[data-none]');
-      if (e.target === none && none.checked) {
-        certs.querySelectorAll('input[type="checkbox"]').forEach(function (b) { if (b !== none) b.checked = false; });
-      } else if (e.target.checked) {
-        none.checked = false;
-      }
-      syncCerts();
-    });
+    certs.addEventListener('change', syncCerts);
+    certs.addEventListener('input', syncCerts);
   }
 
   // Links elsewhere on the site open the contact form on the right choice:

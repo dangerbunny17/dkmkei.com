@@ -5,7 +5,7 @@ intro: "Tell us about your project, ask for our services overview, share a testi
 project_types:
   - "Design and specification review"
   - "Controls integration"
-  - "Owner's representation"
+  - "Experienced Voices"
   - "Sequences of operation"
   - "Commissioning support"
   - "Alarms and graphics"
@@ -15,6 +15,9 @@ pdf_option: "Request our full services overview (PDF)"
 pdf_message: "Please send me your full services overview (PDF)."
 testimonial_option: "Share a testimonial"
 apply_option: "Apply for a position"
+# applications_open: true turns on the online job application (contact form and Apply buttons).
+# Off until the hiring questions are checked with ADP or legal counsel. While off, job pages ask applicants to email a résumé.
+applications_open: false
 # File uploads: a "Attach a file" box on the Contact page, and a résumé upload in job applications.
 # Leave false until the Formspree plan allows file uploads. While false, there is no attach box,
 # and applicants paste a link or email their résumé instead.

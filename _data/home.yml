@@ -7,10 +7,14 @@ mission_heading: Our mission
 mission: We deliver BMS and EPMS OT systems that data centers can depend on, while
   developing the next generation of leaders who will carry our industry forward.
 services_heading: What we do
-services_intro: "Three ways to work with us: project management support,
-  engineering review, or full project execution from design through turnover. Work
-  is delivered mostly remotely, with site visits as needed and on-site
-  commissioning support."
+ways_heading: Three ways to work with us
+ways:
+  - title: Project management support
+    text: Schedules, trade coordination and commissioning readiness, kept on track.
+  - title: Engineering review
+    text: Independent review of sequences, EPMS designs, submittals and networks.
+  - title: Full project execution
+    text: BMS and EPMS delivered turnkey, from design through turnover.
 pdf_heading: Want the full details?
 pdf_text: Ask for our complete services overview (PDF) and we will send it to you
   directly.
@@ -23,4 +27,4 @@ share_button: Share a testimonial
 contact_heading: Start a conversation
 contact_text: Tell us about your project, ask for our services overview, share a
   testimonial or apply for a position.
-contact_button: Go to the contact page
+contact_button: Contact Us

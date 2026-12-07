@@ -20,7 +20,7 @@ company:
     execution.
 leadership_heading: Leadership
 name: David Main
-role: Founder
+role: Founder & Principal Consultant
 photo: assets/img/david-headshot.jpg
 bio:
   - "DKMCG was founded by David Main, who has worked in the HVAC and building
@@ -30,9 +30,7 @@ highlights:
     text: Senior manager over operations systems.
   - title: Controls contractor
     text: Senior project manager on mission-critical data centers across the U.S.
-  - title: Business owner
-    text: Ran his own controls contracting firm, with C-10 and C-20 licenses.
   - title: Teaching
-    text: Certified factory instructor for a major controls manufacturer.
+    text: Manufacturer-certified factory controls instructor.
 cta_heading: Have a project in design or construction?
-cta_text: Bring us aboard to solve and prevent problems.
+cta_text: ""

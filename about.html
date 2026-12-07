@@ -55,8 +55,8 @@ description: DKM Consulting Group delivers BMS and EPMS OT systems for data cent
   <div class="wrap closing">
     <div>
       <h2>{{ site.data.about.cta_heading }}</h2>
-      <p class="body-text">{{ site.data.about.cta_text }}</p>
+      {% if site.data.about.cta_text and site.data.about.cta_text != "" %}<p class="body-text">{{ site.data.about.cta_text }}</p>{% endif %}
     </div>
-    <div><a class="btn btn-wide" href="contact.html">Talk to us</a></div>
+    <div><a class="btn btn-wide" href="contact.html">Contact Us</a></div>
   </div>
 </section>

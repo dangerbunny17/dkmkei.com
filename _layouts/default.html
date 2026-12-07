@@ -1,12 +1,12 @@
-<!doctype html>
+{% comment %}The holding page shows on the live site while under_construction is on. Preview builds (JEKYLL_ENV=preview in Cloudflare) always show the full site, and search engines are asked to skip them.{% endcomment %}{% assign holding = false %}{% if site.data.site.under_construction and jekyll.environment != "preview" %}{% assign holding = true %}{% endif %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if site.data.site.under_construction %}DKM Consulting Group{% elsif page.nav == "home" %}DKM Consulting Group | BMS consulting for data centers{% else %}{{ page.title }} | DKM Consulting Group{% endif %}</title>
+<title>{% if holding %}DKM Consulting Group{% elsif page.nav == "home" %}DKM Consulting Group | BMS consulting for data centers{% else %}{{ page.title }} | DKM Consulting Group{% endif %}</title>
 <meta name="description" content="{{ page.description }}">
 <meta name="color-scheme" content="light">
-{% if site.data.site.under_construction %}<meta name="robots" content="noindex">{% endif %}
+{% if holding or jekyll.environment == "preview" %}<meta name="robots" content="noindex">{% elsif page.collection == "jobs" and page.open != true %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:title" content="DKM Consulting Group">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-{% if site.data.site.under_construction %}
+{% if holding %}
 {% include holding.html %}
 {% else %}
 <a class="skip-link" href="#main">Skip to content</a>

@@ -59,9 +59,20 @@ content:
       - name: services_heading
         label: Services heading
         type: string
-      - name: services_intro
-        label: Services intro (optional)
-        type: text
+      - name: ways_heading
+        label: Three ways to work with us (screen-reader label)
+        type: string
+      - name: ways
+        label: Ways to work with us (tiles above the service cards)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
       - name: pdf_heading
         label: Services PDF box heading
         type: string
@@ -303,6 +314,9 @@ content:
       - name: apply_option
         label: Menu choice for job applications
         type: string
+      - name: applications_open
+        label: Online job applications on (check hiring questions with ADP or legal first)
+        type: boolean
       - name: file_uploads
         label: File uploads on (attach box and résumé upload; only if the Formspree plan allows files)
         type: boolean
@@ -314,29 +328,32 @@ content:
         type: string
 
   - name: jobs
-    label: Job openings (Careers page)
-    type: file
-    path: _data/jobs.yml
-    format: yaml
-    list: true
+    label: Job openings (one page per job)
+    type: collection
+    path: _jobs
+    format: yaml-frontmatter
+    view:
+      fields: [title, open, team]
+      primary: title
+      sort: [order, title]
     fields:
-      - name: id
-        label: Short ID for links (lowercase, dashes, no spaces)
-        type: string
       - name: open
-        label: Open (on = shown on Careers and in the application form)
+        label: Open (on = listed on Careers and the job page is live)
         type: boolean
+      - name: order
+        label: Order on the Careers page (1 = first)
+        type: number
       - name: title
         label: Job title
         type: string
       - name: team
         label: Team
         type: string
-      - name: setting
+      - name: work_setting
         label: Work setting and travel
         type: string
       - name: summary
-        label: Summary
+        label: The role (summary)
         type: text
       - name: responsibilities
         label: What you will do
@@ -350,6 +367,3 @@ content:
         label: Nice to have
         type: string
         list: true
-      - name: scope
-        label: Scope note
-        type: text
