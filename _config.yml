@@ -10,6 +10,13 @@ collections:
     output: true
     permalink: /careers-:name.html
 
+defaults:
+  - scope:
+      path: ""
+      type: jobs
+    values:
+      layout: job
+
 exclude:
   - README.md
   - .pages.yml
