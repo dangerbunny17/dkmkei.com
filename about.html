@@ -2,7 +2,7 @@
 layout: default
 nav: about
 title: About
-description: DKM Consulting Group was founded by David Main after more than 20 years in building management systems.
+description: DKM Consulting Group delivers BMS and EPMS OT systems for data centers, led by a team with more than 40 years in the HVAC and building controls industry.
 ---
 <section class="section band">
   <div class="wrap">
@@ -19,13 +19,34 @@ description: DKM Consulting Group was founded by David Main after more than 20 y
 </section>
 
 <section class="section">
-  <div class="wrap bio">
-    <img class="bio-photo" src="{{ site.data.about.photo }}" alt="{{ site.data.about.name }}" width="800" height="1000">
+  <div class="wrap section-split">
+    <h2>{{ site.data.about.company_heading }}</h2>
     <div>
-      <h2>{{ site.data.about.name }}</h2>
-      <p class="muted bio-role">{{ site.data.about.role }}</p>
-      {% for p in site.data.about.bio %}<p class="body-text measure">{{ p }}</p>
+      <p class="mission mission-on-light">{{ site.data.home.mission }}</p>
+      {% for p in site.data.about.company %}<p class="body-text measure">{{ p }}</p>
       {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="rule"></div>
+    <div class="bio">
+      <img class="bio-photo" src="{{ site.data.about.photo }}" alt="{{ site.data.about.name }}" width="400" height="400">
+      <div>
+        <p class="eyebrow">{{ site.data.about.leadership_heading }}</p>
+        <h2>{{ site.data.about.name }}</h2>
+        <p class="muted bio-role">{{ site.data.about.role }}</p>
+        {% for p in site.data.about.bio %}<p class="body-text measure">{{ p }}</p>
+        {% endfor %}
+        {% if site.data.about.highlights %}
+        <dl class="highlights">
+          {% for h in site.data.about.highlights %}<div><dt>{{ h.title }}</dt><dd>{{ h.text }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+      </div>
     </div>
   </div>
 </section>
@@ -34,8 +55,8 @@ description: DKM Consulting Group was founded by David Main after more than 20 y
   <div class="wrap closing">
     <div>
       <h2>{{ site.data.about.cta_heading }}</h2>
-      <p class="body-text">{{ site.data.about.cta_text }}</p>
+      {% if site.data.about.cta_text and site.data.about.cta_text != "" %}<p class="body-text">{{ site.data.about.cta_text }}</p>{% endif %}
     </div>
-    <div><a class="btn btn-wide" href="contact.html">Talk to us</a></div>
+    <div><a class="btn btn-wide" href="contact.html">Contact Us</a></div>
   </div>
 </section>

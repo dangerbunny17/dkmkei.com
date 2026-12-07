@@ -1,3 +1,6 @@
-<option value="" disabled selected>Choose a service</option>
+<option value="" disabled selected>Choose one</option>
 {% for t in site.data.contact.project_types %}<option value="{{ t }}">{{ t }}</option>
-{% endfor %}
+{% endfor %}<option value="{{ site.data.contact.pdf_option }}" data-kind="pdf">{{ site.data.contact.pdf_option }}</option>
+{% if include.full %}<option value="{{ site.data.contact.testimonial_option }}" data-kind="testimonial">{{ site.data.contact.testimonial_option }}</option>
+{% if site.data.contact.applications_open %}<option value="{{ site.data.contact.apply_option }}" data-kind="apply">{{ site.data.contact.apply_option }}</option>{% endif %}
+{% endif %}

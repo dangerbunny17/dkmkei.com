@@ -2,7 +2,7 @@
 layout: default
 nav: home
 title: Home
-description: DKM Consulting Group provides building management system (BMS) design review, controls integration, commissioning support and owner's representation for data centers.
+description: DKM Consulting Group provides building management system (BMS) design review, controls integration and commissioning support for data centers.
 ---
 <section class="hero hero-short">
   {% include circuit.svg %}
@@ -13,10 +13,10 @@ description: DKM Consulting Group provides building management system (BMS) desi
   </div>
 </section>
 
-<section class="cta-bar">
-  <div class="wrap actions">
-    <a class="btn" href="contact.html">Talk to us</a>
-    <a class="text-link" href="experience.html">See our experience</a>
+<section class="section mission-band">
+  <div class="wrap mission-row">
+    <p class="mission-label">{{ site.data.home.mission_heading }}</p>
+    <p class="mission">{{ site.data.home.mission }}</p>
   </div>
 </section>
 
@@ -24,8 +24,13 @@ description: DKM Consulting Group provides building management system (BMS) desi
   <div class="wrap">
     <div class="section-head">
       <h2>{{ site.data.home.services_heading }}</h2>
-      {% if site.data.home.services_intro != "" %}<p class="muted">{{ site.data.home.services_intro }}</p>{% endif %}
     </div>
+    {% if site.data.home.ways %}
+    <ol class="ways" aria-label="{{ site.data.home.ways_heading }}">
+      {% for w in site.data.home.ways %}<li><span class="way-step">{{ forloop.index }}</span><h3>{{ w.title }}</h3><p class="body-text">{{ w.text }}</p></li>
+      {% endfor %}
+    </ol>
+    {% endif %}
     <div class="cards">
       {% for s in site.data.services %}
       <article class="card">
@@ -37,33 +42,40 @@ description: DKM Consulting Group provides building management system (BMS) desi
       </article>
       {% endfor %}
     </div>
+    <div class="offer-box">
+      <div>
+        <p class="offer-title">{{ site.data.home.pdf_heading }}</p>
+        <p class="body-text">{{ site.data.home.pdf_text }}</p>
+      </div>
+      <a class="btn btn-outline" href="contact.html#request-pdf">{{ site.data.home.pdf_button }}</a>
+    </div>
   </div>
 </section>
 
 <section class="section band">
   <div class="wrap">
+    {% assign shown = site.data.testimonials | where_exp: "t", "t.show != false" | where: "show_on_home", true %}
+    {% if shown.size > 0 %}
     <h2>{{ site.data.home.clients_heading }}</h2>
     <div class="quotes">
-      {% for t in site.data.testimonials %}{% if t.show_on_home %}
-      <figure class="quote">
-        <blockquote>“{{ t.quote }}”</blockquote>
-        <figcaption>{{ t.name }}, {{ t.title }}, {{ t.company }}</figcaption>
-      </figure>
-      {% endif %}{% endfor %}
+      {% for t in shown %}
+      {% include quote.html t=t %}
+      {% endfor %}
     </div>
-    <a class="btn" href="experience.html">See our experience</a>
+    {% endif %}
+    {% include share-testimonial.html %}
   </div>
 </section>
 
 <section class="section" id="contact">
   <div class="wrap">
     <div class="rule"></div>
-    <div class="split">
+    <div class="closing">
       <div>
         <h2>{{ site.data.home.contact_heading }}</h2>
         <p class="body-text">{{ site.data.home.contact_text }}</p>
       </div>
-      {% include form-quick.html %}
+      <div><a class="btn btn-wide" href="contact.html">{{ site.data.home.contact_button }}</a></div>
     </div>
   </div>
 </section>

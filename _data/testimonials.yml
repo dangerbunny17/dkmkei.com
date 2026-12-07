@@ -1,17 +1,23 @@
-# Get written permission before you publish a quote or a client name.
-# "show_on_home" puts the quote on the home page. Mark exactly 3 for the home page.
-- quote: "[Short quote, one or two sentences. Name the problem David solved.]"
+# Get written permission before you publish a quote, and credit the person the way they chose.
+# Leave name or company empty ("") when the person asked not to be named. The caption skips empty parts.
+# "show_on_home" puts the quote on the home page. Mark up to 3 for the home page.
+# "show: false" hides a quote everywhere without deleting it. While no quote is shown,
+# the "What clients say" heading is hidden too and only the "Share a testimonial" box appears.
+- quote: "[Short quote, one or two sentences. Name the problem we solved.]"
   name: "[Name]"
   title: "[Title]"
   company: "[Company]"
+  show: false
   show_on_home: true
 - quote: "[Short quote, one or two sentences.]"
   name: "[Name]"
   title: "[Title]"
   company: "[Company]"
+  show: false
   show_on_home: true
-- quote: "[Short quote. A former employer or general contractor can speak to David's years before DKMCG.]"
+- quote: "[Short quote. Someone who worked with our leadership before DKMCG can speak to those years.]"
   name: "[Name]"
   title: "[Title]"
   company: "[Company]"
+  show: false
   show_on_home: true

@@ -1,16 +1,90 @@
-<form class="form" action="https://formspree.io/f/{{ site.data.site.formspree_id }}" method="POST" data-form data-live="{% if site.data.site.formspree_id != "" %}true{% else %}false{% endif %}" data-email="{{ site.data.site.email }}">
+{% assign c = site.data.contact %}
+<form class="form" id="contact-form" action="https://formspree.io/f/{{ site.data.site.formspree_id }}" method="POST"{% if c.file_uploads %} enctype="multipart/form-data"{% endif %} data-form data-live="{% if site.data.site.formspree_id != "" %}true{% else %}false{% endif %}" data-email="{{ site.data.site.email }}" data-pdf-message="{{ c.pdf_message }}">
  <label class="field"><span>Name</span><input id="c-name" type="text" name="name" autocomplete="name" required></label>
- <label class="field"><span>Company</span><input id="c-company" type="text" name="company" autocomplete="organization"></label>
+ <label class="field"><span>Company <span class="optional">(optional)</span></span><input id="c-company" type="text" name="company" autocomplete="organization"></label>
  <label class="field"><span>Email</span><input id="c-email" type="email" name="email" autocomplete="email" required></label>
  <label class="field"><span>Phone <span class="optional">(optional)</span></span><input id="c-phone" type="tel" name="phone" autocomplete="tel"></label>
- <label class="field field-wide"><span>Project type</span>
+ <label class="field field-wide"><span>How can we help?</span>
   <select id="c-project_type" name="project_type" required>
-   {% include project-type-options.html %}
+   {% include project-type-options.html full=true %}
   </select>
  </label>
- <label class="field field-wide"><span>Project location <span class="optional">(optional)</span></span><input id="c-project_location" type="text" name="project_location"></label>
- <label class="field field-wide"><span>Project details</span><textarea id="c-message" name="message" rows="6" required></textarea></label>
- <input id="c-subject" type="hidden" name="subject" value="Website inquiry">
+
+ <fieldset class="subform field-wide" data-kind="testimonial" hidden disabled>
+  <legend>About your testimonial</legend>
+  <label class="field"><span>What did we work on together?</span>
+   <select name="worked_on" required>
+    <option value="" disabled selected>Choose one</option>
+    {% for t in c.project_types %}<option>{{ t }}</option>
+    {% endfor %}
+   </select>
+  </label>
+  <label class="field"><span>Your title or role</span><input type="text" name="testimonial_title" autocomplete="organization-title" required></label>
+  <label class="field field-wide"><span>How may we credit you?</span>
+   <select name="credit" required>
+    <option value="" disabled selected>Choose one</option>
+    <option>Name, title and company</option>
+    <option>Name and title only</option>
+    <option>Title and type of company only (no names)</option>
+    <option>Please do not publish; this is for DKMCG only</option>
+   </select>
+  </label>
+ </fieldset>
+
+ {% if c.applications_open %}
+ <fieldset class="subform field-wide" data-kind="apply" hidden disabled>
+  <legend>Your application</legend>
+  <label class="field field-wide"><span>Position</span>
+   <select id="c-position" name="position" required>
+    <option value="" disabled selected>Choose a position</option>
+    {% assign open_jobs = site.jobs | where: "open", true | sort: "order" %}{% for j in open_jobs %}<option value="{{ j.title }}" data-id="{{ j.slug }}">{{ j.title }}</option>
+    {% endfor %}<option value="General application" data-id="general">General application</option>
+   </select>
+  </label>
+  <label class="field"><span>Years of BMS, EPMS or controls experience</span>
+   <select name="experience" required><option value="" disabled selected>Choose one</option><option>0–2 years</option><option>3–5 years</option><option>6–9 years</option><option>10+ years</option></select>
+  </label>
+  <label class="field"><span>Able to travel overnight as the role requires?</span>
+   <select name="travel" required><option value="" disabled selected>Choose one</option><option>Yes</option><option>No</option></select>
+  </label>
+  <label class="field"><span>Legally authorized to work in the U.S.?</span>
+   <select name="authorized" required><option value="" disabled selected>Choose one</option><option>Yes</option><option>No</option></select>
+  </label>
+  <label class="field"><span>Will you now or in the future need visa sponsorship?</span>
+   <select name="sponsorship" required><option value="" disabled selected>Choose one</option><option>Yes</option><option>No</option></select>
+  </label>
+  <fieldset class="checks field-wide" data-certs>
+   <legend>Certifications you hold <span class="optional">(optional)</span></legend>
+   <label><input type="checkbox" value="OSHA 10"> OSHA 10</label>
+   <label><input type="checkbox" value="OSHA 30"> OSHA 30</label>
+   <label><input type="checkbox" value="NFPA 70E"> NFPA 70E</label>
+   <label><input type="checkbox" value="Niagara 4 (TCP)"> Niagara 4 (TCP)</label>
+   <label><input type="checkbox" value="PE"> PE</label>
+   <label><input type="checkbox" value="PMP"> PMP</label>
+   <label><input type="checkbox" value="Other" data-other> Other</label>
+   <label class="field field-wide certs-other" hidden><span>Other certifications</span><input type="text" name="other_certifications" placeholder="List your other certifications"></label>
+   <input type="hidden" name="certifications" value="">
+  </fieldset>
+  {% if c.file_uploads %}
+  <label class="field field-wide"><span>Résumé (PDF or Word)</span><input type="file" name="resume" accept=".pdf,.doc,.docx" required data-max-mb="10"></label>
+  {% else %}
+  <label class="field field-wide"><span>Link to your résumé or LinkedIn profile <span class="optional">(optional)</span></span><input type="url" name="resume_link" placeholder="https://"></label>
+  <p class="field-wide form-note">You can also email your résumé to <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a> with the position in the subject line.</p>
+  {% endif %}
+  <label class="field"><span>Valid driver's license? <span class="optional">(optional)</span></span>
+   <select name="drivers_license"><option value="">Choose one</option><option>Yes</option><option>No</option></select>
+  </label>
+  <label class="field"><span>Earliest start date <span class="optional">(optional)</span></span><input type="date" name="start_date"></label>
+  <label class="field field-wide"><span>How did you hear about us? <span class="optional">(optional)</span></span>
+   <select name="heard_about_us"><option value="">Choose one</option><option>Referral from someone we know</option><option>Job board</option><option>LinkedIn</option><option>Industry event or school</option><option>Our website</option><option>Other</option></select>
+  </label>
+ </fieldset>
+ {% endif %}
+
+ <label class="field field-wide" data-hide-for="testimonial apply"><span>Project location <span class="optional">(optional)</span></span><input id="c-project_location" type="text" name="project_location"></label>
+ <label class="field field-wide"><span data-message-label>Project details</span><textarea id="c-message" name="message" rows="6" required></textarea></label>
+ {% if c.file_uploads %}<label class="field field-wide" data-hide-for="apply"><span>{{ c.file_label }} <span class="optional">(optional)</span></span><input id="c-attachment" type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" data-max-mb="10"><small class="field-hint">{{ c.file_hint }}</small></label>
+ {% endif %}<input id="c-subject" type="hidden" name="subject" value="Website inquiry">
  <input id="c-gotcha" type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="field-wide form-actions">
   <button class="btn" type="submit">Send message</button>

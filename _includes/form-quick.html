@@ -1,9 +1,9 @@
-<form class="form form-quick" action="https://formspree.io/f/{{ site.data.site.formspree_id }}" method="POST" data-form data-live="{% if site.data.site.formspree_id != "" %}true{% else %}false{% endif %}" data-email="{{ site.data.site.email }}">
+<form class="form form-quick" action="https://formspree.io/f/{{ site.data.site.formspree_id }}" method="POST" data-form data-live="{% if site.data.site.formspree_id != "" %}true{% else %}false{% endif %}" data-email="{{ site.data.site.email }}" data-pdf-message="{{ site.data.contact.pdf_message }}">
  <label class="field"><span>Name</span><input id="q-name" type="text" name="name" autocomplete="name" required></label>
  <label class="field"><span>Email</span><input id="q-email" type="email" name="email" autocomplete="email" required></label>
- <label class="field field-wide"><span>Project type</span>
+ <label class="field field-wide"><span>How can we help?</span>
   <select id="q-project_type" name="project_type" required>
-   {% include project-type-options.html %}
+   {% include project-type-options.html full=false %}
   </select>
  </label>
  <label class="field field-wide"><span>Project details</span><textarea id="q-message" name="message" rows="4" required></textarea></label>

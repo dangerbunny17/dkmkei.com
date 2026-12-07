@@ -4,6 +4,19 @@ description: Building management systems consulting for data centers.
 url: "https://dkmkei.com"
 lang: en
 
+# Each job posting is a file in _jobs and gets its own page, for example /careers-technician-1.html
+collections:
+  jobs:
+    output: true
+    permalink: /careers-:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: jobs
+    values:
+      layout: job
+
 exclude:
   - README.md
   - .pages.yml

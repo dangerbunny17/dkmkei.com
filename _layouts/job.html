@@ -1,0 +1,65 @@
+---
+layout: default
+nav: careers
+---
+{% assign k = site.data.careers %}
+{% assign c = site.data.contact %}
+{% assign job_id = page.slug %}
+<section class="section section-top job-page">
+  <div class="wrap">
+    <p class="crumb"><a href="careers.html#openings">← All openings</a></p>
+    {% if page.open %}
+    <dl class="job-facts">
+      <div><dt>Team</dt><dd>{{ page.team }}</dd></div>
+      <div><dt>Work setting</dt><dd>{{ page.work_setting }}</dd></div>
+      <div><dt>Company</dt><dd>DKM Consulting Group</dd></div>
+    </dl>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="lede">{{ k.job_intro }}</p>
+    {% include apply.html job=page id=job_id %}
+    {% else %}
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="lede">{{ k.closed_text }}</p>
+    <p><a class="btn" href="careers.html#openings">See current openings</a></p>
+    {% endif %}
+  </div>
+</section>
+
+{% if page.open %}
+<section class="section section-tight">
+  <div class="wrap job-detail">
+    <h2>The role</h2>
+    <p class="body-text measure">{{ page.summary }}</p>
+
+    <h2>What you will do</h2>
+    <ul class="job-list">{% for r in page.responsibilities %}<li>{{ r }}</li>{% endfor %}</ul>
+
+    <h2>What you bring</h2>
+    <ul class="job-list">{% for r in page.required %}<li>{{ r }}</li>{% endfor %}</ul>
+
+    {% if page.preferred.size > 0 %}
+    <h2>Nice to have</h2>
+    <ul class="job-list">{% for r in page.preferred %}<li>{{ r }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <h2>Why DKMCG</h2>
+    <p class="body-text measure">{{ k.training_text[0] }}</p>
+    <div class="perks job-perks">
+      {% for p in k.perks %}<div><h3>{{ p.title }}</h3><p class="body-text">{{ p.text }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Apply for this job</h2>
+    {% include apply.html job=page id=job_id %}
+    <p class="muted eeo">{{ k.eeo }}</p>
+  </div>
+</section>
+{% endif %}

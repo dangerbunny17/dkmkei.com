@@ -1,12 +1,12 @@
-<!doctype html>
+{% comment %}The holding page shows on the live site while under_construction is on. Preview builds (JEKYLL_ENV=preview in Cloudflare) always show the full site, and search engines are asked to skip them.{% endcomment %}{% assign holding = false %}{% if site.data.site.under_construction and jekyll.environment != "preview" %}{% assign holding = true %}{% endif %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if site.data.site.under_construction %}DKM Consulting Group{% elsif page.nav == "home" %}DKM Consulting Group | BMS consulting for data centers{% else %}{{ page.title }} | DKM Consulting Group{% endif %}</title>
+<title>{% if holding %}DKM Consulting Group{% elsif page.nav == "home" %}DKM Consulting Group | BMS consulting for data centers{% else %}{{ page.title }} | DKM Consulting Group{% endif %}</title>
 <meta name="description" content="{{ page.description }}">
 <meta name="color-scheme" content="light">
-{% if site.data.site.under_construction %}<meta name="robots" content="noindex">{% endif %}
+{% if holding or jekyll.environment == "preview" %}<meta name="robots" content="noindex">{% elsif page.collection == "jobs" and page.open != true %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:title" content="DKM Consulting Group">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-{% if site.data.site.under_construction %}
+{% if holding %}
 {% include holding.html %}
 {% else %}
 <a class="skip-link" href="#main">Skip to content</a>
@@ -29,8 +29,10 @@
       <img src="assets/img/logo-black.png" alt="DKM Consulting Group" width="148" height="80">
     </a>
     <nav class="main-nav" aria-label="Main">
+      <a href="index.html"{% if page.nav == "home" %} aria-current="page"{% endif %}>Home</a>
       <a href="about.html"{% if page.nav == "about" %} aria-current="page"{% endif %}>About</a>
       <a href="experience.html"{% if page.nav == "experience" %} aria-current="page"{% endif %}>Our Experience</a>
+      <a href="careers.html"{% if page.nav == "careers" %} aria-current="page"{% endif %}>Careers</a>
       <a class="btn btn-small" href="contact.html"{% if page.nav == "contact" %} aria-current="page"{% endif %}>Contact</a>
     </nav>
   </div>
@@ -44,8 +46,10 @@
   <div class="wrap footer-row">
     <img src="assets/img/logo-white.png" alt="DKM Consulting Group" width="133" height="72">
     <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="experience.html">Our Experience</a>
+      <a href="careers.html">Careers</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
