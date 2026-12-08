@@ -69,7 +69,7 @@
   <label class="field field-wide"><span>Résumé (PDF or Word)</span><input type="file" name="resume" accept=".pdf,.doc,.docx" required data-max-mb="10"></label>
   {% else %}
   <label class="field field-wide"><span>Link to your résumé or LinkedIn profile <span class="optional">(optional)</span></span><input type="url" name="resume_link" placeholder="https://"></label>
-  <p class="field-wide form-note">You can also email your résumé to <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a> with the position in the subject line.</p>
+  <p class="field-wide form-note">You can also email your résumé to <a href="mailto:{{ site.data.site.careers_email }}">{{ site.data.site.careers_email }}</a> with the position in the subject line.</p>
   {% endif %}
   <label class="field"><span>Valid driver's license? <span class="optional">(optional)</span></span>
    <select name="drivers_license"><option value="">Choose one</option><option>Yes</option><option>No</option></select>
