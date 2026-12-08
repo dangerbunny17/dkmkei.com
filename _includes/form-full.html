@@ -13,11 +13,7 @@
  <fieldset class="subform field-wide" data-kind="testimonial" hidden disabled>
   <legend>About your testimonial</legend>
   <label class="field"><span>What did we work on together?</span>
-   <select name="worked_on" required>
-    <option value="" disabled selected>Choose one</option>
-    {% for t in c.project_types %}<option>{{ t }}</option>
-    {% endfor %}
-   </select>
+   <input type="text" name="worked_on" required>
   </label>
   <label class="field"><span>Your title or role</span><input type="text" name="testimonial_title" autocomplete="organization-title" required></label>
   <label class="field field-wide"><span>How may we credit you?</span>
