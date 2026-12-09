@@ -1,5 +1,5 @@
 {% assign c = site.data.contact %}{% if c.applications_open %}
 <p class="apply-row"><a class="btn" href="contact.html#apply-{{ include.id }}">Apply for this position</a></p>
 {% else %}
-<p class="apply-row body-text">To apply, email your résumé to <a href="mailto:{{ site.data.site.email }}?subject={{ 'Application: ' | append: include.job.title | uri_escape }}">{{ site.data.site.email }}</a> with “{{ include.job.title }}” in the subject line.</p>
+<p class="apply-row body-text">To apply, email your résumé to <a href="mailto:{{ site.data.site.careers_email }}?subject={{ 'Application: ' | append: include.job.title | uri_escape }}">{{ site.data.site.careers_email }}</a> with “{{ include.job.title }}” in the subject line.</p>
 {% endif %}

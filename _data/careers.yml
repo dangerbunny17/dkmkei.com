@@ -36,7 +36,6 @@ paths:
   - name: "Integration"
     steps: ["Integrator 1", "Integrator 2", "Integrator 3 (Lead)"]
 job_intro: "DKM Consulting Group delivers BMS and EPMS OT systems for data centers. We are a team that mentors the next generation and holds a high bar for the work."
-closed_text: "This position is not open right now. See our current openings, or check back soon."
 openings_heading: "Current openings"
 no_openings: "We have no open positions right now, but we are always glad to hear from good people."
 general_text: "Do not see the right role? Send us a general application."

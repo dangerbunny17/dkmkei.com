@@ -1,6 +1,6 @@
 ---
-# open: true shows this job on the Careers page and gives it a live page. false hides it.
-open: false
+# open: true lists this job on the Careers page and builds its page. false removes both (no page is built).
+open: true
 order: 8
 title: "Site Foreman"
 team: "Field"

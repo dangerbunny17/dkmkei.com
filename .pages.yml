@@ -16,6 +16,9 @@ content:
       - name: email
         label: Contact email
         type: string
+      - name: careers_email
+        label: Careers email (résumés and job questions)
+        type: string
       - name: phone
         label: Phone (leave empty to hide)
         type: string

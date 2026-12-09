@@ -8,7 +8,6 @@ nav: careers
 <section class="section section-top job-page">
   <div class="wrap">
     <p class="crumb"><a href="careers.html#openings">← All openings</a></p>
-    {% if page.open %}
     <dl class="job-facts">
       <div><dt>Team</dt><dd>{{ page.team }}</dd></div>
       <div><dt>Work setting</dt><dd>{{ page.work_setting }}</dd></div>
@@ -17,15 +16,9 @@ nav: careers
     <h1 class="page-title">{{ page.title }}</h1>
     <p class="lede">{{ k.job_intro }}</p>
     {% include apply.html job=page id=job_id %}
-    {% else %}
-    <h1 class="page-title">{{ page.title }}</h1>
-    <p class="lede">{{ k.closed_text }}</p>
-    <p><a class="btn" href="careers.html#openings">See current openings</a></p>
-    {% endif %}
   </div>
 </section>
 
-{% if page.open %}
 <section class="section section-tight">
   <div class="wrap job-detail">
     <h2>The role</h2>
@@ -62,4 +55,3 @@ nav: careers
     <p class="muted eeo">{{ k.eeo }}</p>
   </div>
 </section>
-{% endif %}

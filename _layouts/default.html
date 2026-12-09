@@ -6,7 +6,7 @@
 <title>{% if holding %}DKM Consulting Group{% elsif page.nav == "home" %}DKM Consulting Group | BMS consulting for data centers{% else %}{{ page.title }} | DKM Consulting Group{% endif %}</title>
 <meta name="description" content="{{ page.description }}">
 <meta name="color-scheme" content="light">
-{% if holding or jekyll.environment == "preview" %}<meta name="robots" content="noindex">{% elsif page.collection == "jobs" and page.open != true %}<meta name="robots" content="noindex">{% endif %}
+{% if holding or jekyll.environment == "preview" %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:title" content="DKM Consulting Group">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:type" content="website">
